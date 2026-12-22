@@ -2,21 +2,17 @@ import UserModel from "./userModel.js";
 import bcrypt from "bcrypt";
 
 class UserRepository {
-  async  userRegistration(userData) {
+  async userRegistration(userData) {
     // Hash the password before saving
-    const hashPassword = await bcrypt.hash(userData.password, 10);
-    userData.password = hashPassword;
-    
     const user = new UserModel(userData);
     return await user.save();
   }
 
-
-  async getUserByEmail({email, phone}) {
-    let cred = email?{ email }: { phone };
+  async getUserByEmail({ email, phone }) {
+    let cred = email ? { email } : { phone };
     let user = await UserModel.findOne(cred);
-    if(!user){
-        return null;
+    if (!user) {
+      return null;
     }
 
     return user;
