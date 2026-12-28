@@ -1,3 +1,4 @@
+import { Error } from "mongoose";
 import CourseRepository from "./courseRepository.js";
 
 class CourseController {
@@ -20,6 +21,31 @@ class CourseController {
         res.status(402).json({ success: false, message: "empty courses!" });
       }
 
+      console.log(err);
+    }
+  }
+
+  async getCourse(req, res, next) {
+    try {
+      const { id } = req.params;
+      const course = await this.courseRepo.getCourse(id);
+      if (!course) {
+        const app_error = new Error("course not found!");
+        app_error.type = "APP_ERROR";
+        throw app_error;
+      }
+
+      res
+        .status(200)
+        .json({
+          success: true,
+          message: "course fetched successfully",
+          data: course,
+        });
+    } catch (err) {
+      if (err.type == "APP_ERROR") {
+        res.status(404).json({ success: false, message: "course not found!" });
+      }
       console.log(err);
     }
   }

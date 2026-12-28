@@ -19,8 +19,8 @@ class LectureRepository{
         return lecture;
     }
 
-    async getCourseLecture({lectureid, courseId}){
-        const lecture = await lectureModel.findById({_id:lectureid, courseId});
+    async getCourseLecture({courseId}){
+        const lecture = await lectureModel.find({courseId});
         return lecture;
     }
 }

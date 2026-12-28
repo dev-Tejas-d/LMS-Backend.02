@@ -1,4 +1,4 @@
-import LectureRepository from "./lectureRepository";
+import LectureRepository from "./lectureRepository.js";
 
 class LectureController {
   constructor() {
@@ -7,15 +7,15 @@ class LectureController {
 
   async getCourseLecture(req, res, next) {
     try {
-      const { courseId, lectureId } = req.body;
+      const { courseId } = req.params;
       const courseLecRes = await this.lectureRepo.getCourseLecture({
-        courseId,
-        lectureId,
+        courseId
       });
       if (!courseLecRes) {
         const err = new Error("No lecture in this course");
         err.type = "APP_ERROR";
       }
+      res.status(200).json({success:true, message:"lecture fetched successfully", data:courseLecRes})
     } catch (err) {
         if(err.type == "APP_ERROR"){
             res.status(400).json({success:false, message:"Lecture are not added to this course yet"})
@@ -24,3 +24,6 @@ class LectureController {
     }
   }
 }
+
+
+export default new LectureController;

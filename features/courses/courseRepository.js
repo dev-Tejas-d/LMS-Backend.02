@@ -23,6 +23,12 @@ class CourseRepository {
 
     return courses;
   }
+
+  async getCourse(id){
+    const course = await courseModel.findById(id);
+
+    return course;
+  }
 }
 
 export default new CourseRepository();
