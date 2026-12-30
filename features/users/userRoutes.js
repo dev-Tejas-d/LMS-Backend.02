@@ -28,4 +28,8 @@ userRouter.post("/logout", jwtAuth, async (req, res, next) => {
   UserController.logout(req, res, next);
 });
 
+userRouter.get("/me", jwtAuth, async (req, res, next) => {
+  UserController.getUserProfile(req, res, next);
+});
+
 export default userRouter;

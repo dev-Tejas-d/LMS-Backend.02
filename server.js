@@ -36,9 +36,7 @@ app.use(
 
 app.use("/api/users", userRouter);
 app.use("/api/teacher", teachRouter);
-app.get("/me", jwtAuth, (req, res, next) => {
-  res.json({ success: true });
-});
+
 app.use("/api/course", courseRouter);
 
 app.listen(port, () => {

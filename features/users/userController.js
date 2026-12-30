@@ -65,7 +65,7 @@ class UserController {
         maxAge: 60 * 60 * 1000,
       });
 
-      res.json({ token, success: true, name: user.name, email: user.email });
+      res.json({ token, success: true, name: user.name, email: user.email, id:user._id });
     } catch (err) {
       if (err.type === "USER_ERROR") {
         return res.status(404).json({ success: false, message: err.message });
@@ -83,7 +83,7 @@ class UserController {
         userError.type = "USER_ERROR";
         throw userError;
       }
-      res.json(user);
+      res.status(200).json({ success: true, user });
     } catch (err) {
       if (err.type === "USER_ERROR") {
         return res.status(404).json({ message: err.message });
